@@ -1,0 +1,221 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:personal_expense_management.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="750"
+        x:Class="personal_expense_management.MainWindow"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Gestión de Gastos Personales"
+        Width="1200" Height="750"
+        ExtendClientAreaToDecorationsHint="True">
+
+	<!-- D: Establece el contexto de datos para la vista previa en el diseñador (requiere el ViewModel) -->
+	<Design.DataContext>
+		<vm:MainWindowViewModel/>
+	</Design.DataContext>
+
+	<!-- 
+    ================================================================================
+    ESTILO DE LA VENTANA PRINCIPAL (Sidebar + Contenido)
+    ================================================================================
+    -->
+	<Grid ColumnDefinitions="250, *">
+
+		<!-- 
+        ============================================================================
+        COLUMNA 1: BARRA LATERAL (SIDEBAR) - Navegación y Usuario
+        ============================================================================
+        -->
+		<Grid Grid.Column="0" RowDefinitions="Auto, *, Auto" Background="#2C3E50">
+			<!-- Dark Blue/Teal background -->
+
+			<!-- 1. Sección de Usuario -->
+			<StackPanel Grid.Row="0" Margin="20" Spacing="10">
+				<TextBlock Text="¡Hola, [Nombre Usuario]!"
+                           Foreground="White"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           TextWrapping="Wrap"
+                           TextTrimming="CharacterEllipsis"/>
+
+				<TextBlock Text="{Binding UserGreeting}"
+                           Foreground="#BDC3C7"
+                           FontSize="14"/>
+			</StackPanel>
+
+			<!-- 2. Lista de Navegación Principal -->
+			<StackPanel Grid.Row="1" Spacing="5" Margin="0, 10, 0, 10">
+
+				<!-- Botón Dashboard -->
+				<Button Classes="NavButton"
+                        Command="{Binding NavigateCommand}"
+                        CommandParameter="Dashboard">
+					<StackPanel Orientation="Horizontal" Spacing="10">
+						<!-- Icono de Dashboard (Puedes usar la librería Material.Icons si la tienes instalada) -->
+						<PathIcon Data="M3,13H11V3H3V13M3,21H11V15H3V21M13,21H21V11H13V21M13,3V9H21V3H13Z" Width="24" Height="24"/>
+						<TextBlock Text="Dashboard" VerticalAlignment="Center"/>
+					</StackPanel>
+				</Button>
+
+				<!-- Botón Transacciones -->
+				<Button Classes="NavButton"
+                        Command="{Binding NavigateCommand}"
+                        CommandParameter="Transactions">
+					<StackPanel Orientation="Horizontal" Spacing="10">
+						<PathIcon Data="M10,20H4V4H10M16,11H18V13H16M16,15H18V17H16M16,7H18V9H16V7Z" Width="24" Height="24"/>
+						<TextBlock Text="Transacciones" VerticalAlignment="Center"/>
+					</StackPanel>
+				</Button>
+
+				<!-- Botón Informes -->
+				<Button Classes="NavButton"
+                        Command="{Binding NavigateCommand}"
+                        CommandParameter="Reports">
+					<StackPanel Orientation="Horizontal" Spacing="10">
+						<PathIcon Data="M16,11H18V7H16M16,19H18V15H16M14,3V21H10V3M21,11H19V7H21M21,19H19V15H21V19M8,11H6V7H8V11M8,19H6V15H8V19Z" Width="24" Height="24"/>
+						<TextBlock Text="Informes" VerticalAlignment="Center"/>
+					</StackPanel>
+				</Button>
+			</StackPanel>
+
+			<!-- 3. Pie de página de la barra lateral (Configuración o Log Out) -->
+			<Button Grid.Row="2" Classes="NavButton FooterButton"
+                    Command="{Binding LogoutCommand}">
+				<StackPanel Orientation="Horizontal" Spacing="10">
+					<PathIcon Data="M14,20A6,6 0 0,1 8,14A6,6 0 0,1 14,8A6,6 0 0,1 20,14A6,6 0 0,1 14,20M12,4V6H20V18H12V20H22V4Z" Width="24" Height="24"/>
+					<TextBlock Text="Cerrar Sesión" VerticalAlignment="Center"/>
+				</StackPanel>
+			</Button>
+		</Grid>
+
+		<!-- 
+        ============================================================================
+        COLUMNA 2: ÁREA DE CONTENIDO PRINCIPAL
+        ============================================================================
+        -->
+		<Grid Grid.Column="1" Background="White">
+
+			<!-- Usa ContentControl para mostrar la vista (View) asociada al ViewModel seleccionado -->
+			<!-- La propiedad Content debe estar bindeada a la vista o ViewModel actualmente seleccionado -->
+			<ContentControl Content="{Binding CurrentContent}" Margin="20">
+
+				<!-- 
+                ====================================================================
+                Plantillas de datos (Data Templates)
+                Aquí defines cómo se ven las Vistas que no están en archivos .axaml separados.
+                Para una arquitectura limpia, estas deberían estar en archivos separados 
+                y solo se define aquí la conexión al ViewModel.
+                
+                Ejemplo de DataTemplate para la vista de Transacciones (ListView/DataGrid):
+                ====================================================================
+                -->
+				<ContentControl.DataTemplates>
+					<!-- Asume que tienes un ViewModel llamado TransactionsViewModel -->
+					<!-- Nota: En una aplicación real, se usarían UserControls separados. -->
+					<DataTemplate DataType="{x:Type vm:TransactionsViewModel}">
+						<Grid RowDefinitions="Auto, Auto, *" Margin="0, 0, 0, 0">
+							<TextBlock Grid.Row="0" Text="Transacciones Recientes" FontSize="36" FontWeight="SemiBold" Margin="0, 0, 0, 10"/>
+
+							<!-- Botón para añadir nuevo gasto -->
+							<Button Grid.Row="1" Classes="AccentButton" HorizontalAlignment="Right"
+                                    Command="{Binding AddExpenseCommand}">
+								<StackPanel Orientation="Horizontal" Spacing="5">
+									<PathIcon Data="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" Width="20" Height="20"/>
+									<TextBlock Text="Nuevo Gasto"/>
+								</StackPanel>
+							</Button>
+
+							<!-- DataGrid para mostrar la lista de gastos -->
+							<DataGrid Grid.Row="2" Margin="0, 15, 0, 0"
+                                      ItemsSource="{Binding Expenses}"
+                                      IsReadOnly="True"
+                                      CanUserResizeColumns="True"
+                                      SelectionMode="Single"
+                                      BorderBrush="#DCDCDC"
+                                      BorderThickness="1"
+                                      CornerRadius="5">
+
+								<DataGrid.Columns>
+									<DataGridTextColumn Header="Fecha" Binding="{Binding Date, StringFormat='dd/MM/yyyy'}"/>
+									<DataGridTextColumn Header="Descripción" Binding="{Binding Description}" Width="*"/>
+									<DataGridTextColumn Header="Categoría" Binding="{Binding Category}"/>
+									<DataGridTextColumn Header="Monto" Binding="{Binding Amount, StringFormat='C2'}"/>
+									<!-- Columna de Acciones (Editar/Eliminar) -->
+									<DataGridTemplateColumn Header="Acciones">
+										<DataGridTemplateColumn.CellTemplate>
+											<DataTemplate>
+												<StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+													<Button Classes="Transparent" Command="{Binding $parent[DataGrid].DataContext.EditExpenseCommand}"
+                                                            CommandParameter="{Binding .}">
+														<PathIcon Data="M20.71,7.04C21.1,7.43 21.1,8.06 20.71,8.45L12.59,16.57L8.9,12.88L17.02,4.76C17.41,4.37 18.04,4.37 18.43,4.76L20.71,7.04M3,21V17.5L14.7,5.8L18.2,9.3L6.5,21H3Z" Width="16" Height="16"/>
+													</Button>
+													<Button Classes="Transparent" Command="{Binding $parent[DataGrid].DataContext.DeleteExpenseCommand}"
+                                                            CommandParameter="{Binding .}">
+														<PathIcon Data="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z" Width="16" Height="16"/>
+													</Button>
+												</StackPanel>
+											</DataTemplate>
+										</DataGridTemplateColumn.CellTemplate>
+									</DataGridTemplateColumn>
+								</DataGrid.Columns>
+							</DataGrid>
+						</Grid>
+					</DataTemplate>
+
+					<!-- Aquí añadirías más DataTemplates para DashboardViewModel, ReportsViewModel, etc. -->
+				</ContentControl.DataTemplates>
+
+			</ContentControl>
+		</Grid>
+	</Grid>
+
+	<!-- 
+    ================================================================================
+    ESTILOS GENERALES (Colocados aquí para que el ejemplo sea autocontenido)
+    En una app real, estos deberían ir en App.axaml o Styles.axaml.
+    ================================================================================
+    -->
+	<Window.Styles>
+
+		<!-- Estilo base para los botones de navegación (NavButton) -->
+		<Style Selector="Button.NavButton">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="CornerRadius" Value="0"/>
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+			<Setter Property="HorizontalContentAlignment" Value="Left"/>
+			<Setter Property="Padding" Value="20, 15"/>
+			<Setter Property="FontSize" Value="16"/>
+			<Setter Property="BorderThickness" Value="0"/>
+		</Style>
+
+		<!-- Efecto Hover para NavButton -->
+		<Style Selector="Button.NavButton:pointerover">
+			<Setter Property="Background" Value="#34495E"/>
+			<!-- Slightly darker on hover -->
+		</Style>
+
+		<!-- Estilo para el botón seleccionado (simulado por una clase en este ejemplo) -->
+		<Style Selector="Button.NavButton:checked, Button.NavButton.Selected">
+			<Setter Property="Background" Value="#1ABC9C"/>
+			<!-- Teal accent color -->
+			<Setter Property="FontWeight" Value="Bold"/>
+		</Style>
+
+		<!-- Estilo para el botón de pie de página -->
+		<Style Selector="Button.NavButton.FooterButton">
+			<Setter Property="Background" Value="#1B2B3A"/>
+		</Style>
+
+		<!-- Estilo para botones de acento (como Nuevo Gasto) -->
+		<Style Selector="Button.AccentButton">
+			<Setter Property="Background" Value="#1ABC9C"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="CornerRadius" Value="8"/>
+			<Setter Property="Padding" Value="15, 8"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+		</Style>
+
+	</Window.Styles>
+</Window>

@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApi", "WebApi\WebApi.csproj", "{38672016-CD7C-4814-AF0D-8360FA5808ED}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "Infrastructure\Infrastructure.csproj", "{0FD7DE36-9174-4692-A8A2-879D9A0DAA14}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Core", "Core\Core.csproj", "{7CF69A11-61FA-415C-AB25-B6840D668B82}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "deploy", "deploy", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+	ProjectSection(SolutionItems) = preProject
+		.dockerignore = .dockerignore
+		.gitattributes = .gitattributes
+		.gitignore = .gitignore
+		deploy\azure-pipelines.yml = deploy\azure-pipelines.yml
+		README.md = README.md
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{38672016-CD7C-4814-AF0D-8360FA5808ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{38672016-CD7C-4814-AF0D-8360FA5808ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{38672016-CD7C-4814-AF0D-8360FA5808ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{38672016-CD7C-4814-AF0D-8360FA5808ED}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0FD7DE36-9174-4692-A8A2-879D9A0DAA14}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0FD7DE36-9174-4692-A8A2-879D9A0DAA14}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0FD7DE36-9174-4692-A8A2-879D9A0DAA14}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0FD7DE36-9174-4692-A8A2-879D9A0DAA14}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7CF69A11-61FA-415C-AB25-B6840D668B82}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7CF69A11-61FA-415C-AB25-B6840D668B82}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7CF69A11-61FA-415C-AB25-B6840D668B82}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7CF69A11-61FA-415C-AB25-B6840D668B82}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6B1A7E55-2B68-4A18-A97B-FD9E10700081}
+	EndGlobalSection
+EndGlobal
